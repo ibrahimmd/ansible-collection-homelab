@@ -4,7 +4,7 @@
   ansible.builtin.meta: end_role
   when:
     - ansible_local.software.k3s.installed | default('false') | bool
-    - not k3s_force_install | default(false) | bool
+    - not k3s_force_reinstall | default(false) | bool
     - not k3s_upgrade | default(false) | bool
 
 - name: import k3s variables specific to os distribution,family or version

@@ -41,6 +41,12 @@
     group: root
   register: download_cli
 
+# - name: remove stale cilium state
+#   ansible.builtin.file:
+#     path: /run/cilium
+#     state: absent
+#   ignore_errors: true
+
 - name: verify cilium cli installation status
   ansible.builtin.command: cilium version --client
   changed_when: false

@@ -1,2 +1,5 @@
 ---
-# upgrade k3s
+# upgrade k3s - to be implemented
+- name: upgrade - not implemented yet
+  ansible.builtin.debug:
+    msg: "k3s upgrade has not been implemented yet for this role"

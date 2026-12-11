@@ -7,16 +7,12 @@ k3s_path:
 
 k3s_version: "v1.37.1+k3s1"
 
-# k3s config
-k3s_config:
-  flannel_backend: "none"
-  cluster_cidr: "10.42.0.0/16"
-  service_cidr: "10.43.0.0/16"
-  write_kubeconfig_mode: "644"
-  disable_kube_proxy: "true"
-  disable_network_policy: "true"
-  disable:
-    - servicelb
-    - traefik
+k3s_cni: "flannel"
 
-k3s_force_install: false
+# used in group_vars / host_vars to override values
+k3s_config_overrides: {}
+
+# merge k3s_config_defaults{} and k3s_config_override
+k3s_config: "{{ k3s_config_defaults | combine(k3s_config_overrides, recursive=True) }}"
+
+k3s_force_reinstall: false

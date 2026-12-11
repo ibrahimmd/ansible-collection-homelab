@@ -4,7 +4,7 @@
   ansible.builtin.meta: end_role
   when:
     - ansible_local.software.cilium.installed | default('false') | bool
-    - not cilium_force_install | default(false) | bool
+    - not cilium_force_reinstall | default(false) | bool
     - not cilium_upgrade | default(false) | bool
 
 - name: import cilium variables specific to os distribution,family or version

@@ -1,2 +1,10 @@
 ---
 # vars file for k3s
+
+k3s_config_defaults:
+  flannel-backend: "vxlan"
+  cluster-cidr: "10.42.0.0/16"
+  service-cidr: "10.43.0.0/16"
+  write-kubeconfig-mode: "0644"
+  tls-san:
+    - "{{ inventory_hostname }}"

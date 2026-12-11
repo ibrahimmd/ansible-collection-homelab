@@ -1,38 +1,67 @@
-Role Name
-=========
+# ibrahimmd.homelab.k3s
 
-A brief description of the role goes here.
+Installs and configures a lightweight Kubernetes cluster using [K3s](https://k3s.io/) on Debian-based systems. The role installs K3s, generates the cluster configuration including TLS SANs, sets the kubeconfig to be world-readable so CLI tools can use it directly, and can optionally disable the default Flannel CNI so Cilium or other CNIs can be deployed separately.
 
-Requirements
-------------
+## Requirements
 
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+- Raspberry Pi OS Bookworm (Debian 12) or Trixie (Debian 13), or Ubuntu for Raspberry Pi
+- Memory cgroups enabled on OS (see [Assumptions](#assumptions))
 
-Role Variables
---------------
+## Dependencies
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+- `ibrahimmd.homelab.facts` — ensures `/etc/ansible/facts.d` exists
+- `ibrahimmd.raspberry.storage` — sets memory cgroups (this should be moved to `bootstrap` role)
 
-Dependencies
-------------
+## Assumptions
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+- Role is only supported on Debian-based systems — unsupported OS families and versions will be skipped
+- Memory cgroups (`cgroup_memory=1 cgroup_enable=memory`) must be present on the kernel command line on OS, otherwise K3s fails to start
+- When `k3s_cni: cilium`, Flannel must be disabled at install time by setting `flannel-backend: "none"` in `k3s_config_overrides`
 
-Example Playbook
-----------------
+## Role Variables
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+### Required
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+| Variable | Default | Description |
+|---|---|---|
 
-License
--------
+### Optional
 
-BSD
+| Variable | Default | Description |
+|---|---|---|
+| `k3s_version` | `v1.37.1+k3s1` | K3s version channel or pinned version |
+| `k3s_cni` | CNI to use. `flannel` (default) or `cilium`. Set per host in `host_vars` |
+| `k3s_config_defaults` | see below | Base K3s config written to `/etc/rancher/k3s/config.yaml` |
+| `k3s_config_overrides` | `{}` | Per-host overrides merged on top of `k3s_config_defaults` |
+| `k3s_force_reinstall` | `false` | Force reinstall even if already installed. Pass via CLI: `-e "k3s_force_reinstall=true"` |
 
-Author Information
-------------------
+## Internal
 
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+The following variables are defined in `vars/` and are not intended to be overridden:
+
+| Variable | Description |
+|---|---|
+| `k3s_supported` | Set to `true` for supported OS families and versions |
+| `k3s_config_defaults` | Base K3s config written to `/etc/rancher/k3s/config.yaml` |
+
+
+#### `k3s_config_defaults`
+
+```yaml
+k3s_config_defaults:
+  flannel-backend: "vxlan"
+  cluster-cidr: "10.42.0.0/16"
+  service-cidr: "10.43.0.0/16"
+  write-kubeconfig-mode: "0644"
+  tls-san:
+    - {{ inventory_hostname }}
+```
+
+
+## License
+
+MIT - see [LICENSE](../../LICENSE) for details.
+
+## Author
+
+ibrahim — [GitHub](https://github.com/ibrahimmd)
