@@ -1,0 +1,21 @@
+---
+# vars file for cilium
+cilium_helm_values_defaults:
+  ipam:
+    mode: "cluster-pool"
+    operator:
+      clusterPoolIPv4PodCIDRList: "10.42.0.0/16"
+      clusterPoolIPv4MaskSize: 24
+  operator:
+    replicas: 1
+  envoy:
+    enabled: false
+  kubeProxyReplacement: true
+  # host must exist in SAN of k8s api server, else cilium-operator will not be able to talk to api server
+  # use below command to check SAN
+  # openssl s_client -connect <ip-of-k8s-api-server>:6443 2>/dev/null | openssl x509 -noout -text | grep -A1 "Subject Alternative"
+  k8sServiceHost: "{{ inventory_hostname }}"
+  k8sServicePort: "6443"
+  devices: "eth0"
+
+cilium_helm_values: "{{ cilium_helm_values_defaults | combine(cilium_helm_values_overrides, recursive=True) }}"

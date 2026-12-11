@@ -1,0 +1,8 @@
+---
+- name: install cilium cni
+  ansible.builtin.command:
+    cmd: cilium install --version {{ cilium_version }} --helm-values {{ cilium_path.values_file }}
+  environment:
+    KUBECONFIG: "{{ cilium_kubeconfig }}"
+  become: true
+  changed_when: true

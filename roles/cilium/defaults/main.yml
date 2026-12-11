@@ -1,0 +1,16 @@
+---
+# defaults file for cilium
+cilium_path:
+  fact_file: "/etc/ansible/facts.d/software.fact"
+  values_file: "/etc/cilium/values.yaml"
+  install_dir: "/usr/local/bin"
+
+cilium_kubeconfig: "/etc/rancher/k3s/k3s.yaml"
+
+# cilium cli version is always latest stable
+cilium_version: "v1.20.3"
+
+# used in group_vars / host_vars
+cilium_helm_values_overrides: {}
+
+cilium_force_reinstall: false

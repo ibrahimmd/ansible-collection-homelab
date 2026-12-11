@@ -1,0 +1,10 @@
+---
+# setup cilium
+- name: preinstall tasks
+  ansible.builtin.include_tasks: preinstall.yml
+
+- name: install cilium
+  ansible.builtin.include_tasks: install.yml
+
+- name: postinstall tasks
+  ansible.builtin.include_tasks: postinstall.yml

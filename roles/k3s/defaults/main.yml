@@ -1,0 +1,18 @@
+---
+# defaults file for k3s
+k3s_path:
+  fact_file: "/etc/ansible/facts.d/software.fact"
+  config_file: "/etc/rancher/k3s/config.yaml"
+  node_token: "/var/lib/rancher/k3s/server/node-token"
+
+k3s_version: "v1.37.1+k3s1"
+
+k3s_cni: "flannel"
+
+# used in group_vars / host_vars to override values
+k3s_config_overrides: {}
+
+# merge k3s_config_defaults{} and k3s_config_override
+k3s_config: "{{ k3s_config_defaults | combine(k3s_config_overrides, recursive=True) }}"
+
+k3s_force_reinstall: false
